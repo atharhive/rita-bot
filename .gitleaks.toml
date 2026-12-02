@@ -1,0 +1,50 @@
+# gitleaks configuration for rita-bot
+# Docs: https://github.com/gitleaks/gitleaks
+
+title = "rita-bot"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Documented placeholders and test fixtures"
+paths = [
+  '''\.env\.example$''',
+  '''gitleaks\.toml$''',
+  '''\.github/workflows/secret-scan\.yml$''',
+]
+
+# Example and placeholder values that are intentionally committed.
+regexes = [
+  '''ghp_your_token_here''',
+  '''sk-your_key_here''',
+  '''0xyour_throwaway_key_here''',
+  '''your_tunnel_token_here''',
+  '''YOUR_[A-Z_]+''',
+  '''<your-[a-z-]+>''',
+]
+
+[[rules]]
+id = "hermes-memory-file"
+description = "Hermes memory or profile file"
+regex = '''(?i)(MEMORY|USER)\.md'''
+path = '''(?i)(MEMORY|USER)\.md$'''
+tags = ["privacy"]
+
+[[rules]]
+id = "telegram-bot-token"
+description = "Telegram bot token"
+regex = '''[0-9]{8,10}:[A-Za-z0-9_-]{35}'''
+tags = ["secret", "telegram"]
+
+[[rules]]
+id = "private-ip-or-host"
+description = "Private network address"
+regex = '''\b(10\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}|192\.168\.[0-9]{1,3}\.[0-9]{1,3}|172\.(1[6-9]|2[0-9]|3[01])\.[0-9]{1,3}\.[0-9]{1,3})\b'''
+tags = ["privacy"]
+
+[[rules]]
+id = "absolute-home-path"
+description = "Absolute path containing a real username"
+regex = '''(/home/[a-z0-9_-]+/|/Users/[a-z0-9_-]+/)'''
+tags = ["privacy"]
