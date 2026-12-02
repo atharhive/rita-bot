@@ -1,0 +1,95 @@
+<!--
+  One-page submission cover. Copy, replace the {{PLACEHOLDERS}}, print to PDF.
+  Print recipe: see references/submission-bundle.md.
+  Render at 794x1123 (A4 at 96 dpi) with printBackground and preferCSSPageSize.
+  Rule: this file carries team identity, so keep it OUTSIDE the repository tree.
+-->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<title>{{PRODUCT}} — {{EVENT}} submission</title>
+<style>
+@page { size: A4; margin: 0; }
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;width:210mm;height:297mm;background:#fff;color:#0d1017;
+ font:11pt/1.5 "DejaVu Sans",-apple-system,"Segoe UI",sans-serif;position:relative}
+.wrap{padding:20mm 18mm 0 18mm}
+.top{display:flex;justify-content:space-between;align-items:baseline;
+ border-bottom:1px solid #0d1017;padding-bottom:7px}
+.mark{font:700 12pt/1 "DejaVu Sans Mono",monospace;letter-spacing:.26em}
+.what{font:8.5pt/1 "DejaVu Sans Mono",monospace;letter-spacing:.16em;color:#4b5361;
+ text-transform:uppercase}
+h1{margin:16mm 0 0;font-size:34pt;line-height:1.02;letter-spacing:-.025em;font-weight:700}
+.lede{margin:7mm 0 0;font-size:13pt;line-height:1.45;color:#333a45}
+.rule{height:3px;background:#6a8c00;width:34mm;margin:9mm 0 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10mm;margin-top:12mm}
+.k{font:8pt/1 "DejaVu Sans Mono",monospace;letter-spacing:.18em;text-transform:uppercase;
+ color:#6b7380;margin-bottom:4px}
+.v{font-size:15pt;font-weight:700;letter-spacing:-.01em}
+.mono{font:10pt/1.5 "DejaVu Sans Mono",monospace;word-break:break-all}
+.small{font-size:9pt;color:#5b6472;margin-top:2px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);margin-top:12mm;
+ border-top:1px solid #e3e6eb;border-bottom:1px solid #e3e6eb}
+.m{padding:6mm 0}
+.m + .m{border-left:1px solid #e3e6eb;padding-left:6mm}
+.m b{display:block;font:600 22pt/1 "DejaVu Sans Mono",monospace;letter-spacing:-.03em;
+ font-variant-numeric:tabular-nums;white-space:nowrap}
+.m b.tight{font-size:19pt}
+.m span{display:block;margin-top:3px;font-size:8.5pt;color:#5b6472}
+.list{margin-top:10mm}
+.row{display:flex;justify-content:space-between;gap:8mm;padding:4.6mm 0;
+ border-bottom:1px solid #f0f2f5;font-size:10pt}
+.row b{font-weight:700}
+.row em{font-style:normal;color:#5b6472;font:9pt/1.4 "DejaVu Sans Mono",monospace}
+.note{margin:11mm 0 0;font-size:9.5pt;color:#5b6472}
+.foot{position:absolute;left:18mm;right:18mm;bottom:14mm;display:flex;
+ justify-content:space-between;align-items:baseline;border-top:1px solid #e3e6eb;
+ padding-top:4mm;font:8pt/1.4 "DejaVu Sans Mono",monospace;color:#4b5361}
+</style></head><body>
+<div class="wrap">
+  <div class="top">
+    <div class="mark">{{PRODUCT}}<i style="font-style:normal;color:#6a8c00">.</i></div>
+    <div class="what">{{ROUND}} · {{TRACK}}</div>
+  </div>
+
+  <h1>{{HEADLINE_LINE_ONE}}<br>{{HEADLINE_LINE_TWO}}</h1>
+  <p class="lede">{{ONE_SENTENCE_DESCRIPTION}}</p>
+  <div class="rule"></div>
+
+  <div class="grid">
+    <div>
+      <div class="k">Team</div>
+      <div class="v">{{TEAM_NAME}}</div>
+      <div class="mono" style="margin-top:3px">{{TEAM_ID}}</div>
+      <div class="small">{{TRACK}}, {{CHALLENGE}}</div>
+    </div>
+    <div>
+      <div class="k">Repository</div>
+      <div class="mono">{{REPO_URL}}</div>
+      <div class="small">{{LANGUAGE}} · {{DEPENDENCIES}} · {{LICENSE}} · {{TESTS}}</div>
+    </div>
+  </div>
+
+  <div class="metrics">
+    <div class="m"><b>{{METRIC_1}}</b><span>{{METRIC_1_LABEL}}</span></div>
+    <div class="m"><b>{{METRIC_2}}</b><span>{{METRIC_2_LABEL}}</span></div>
+    <div class="m"><b>{{METRIC_3}}</b><span>{{METRIC_3_LABEL}}</span></div>
+    <div class="m"><b class="tight">{{METRIC_4}}</b><span>{{METRIC_4_LABEL}}</span></div>
+  </div>
+
+  <div class="list">
+    <div class="row"><span><b>{{ITEM_1}}</b> — {{ITEM_1_DESC}}</span><em>{{ITEM_1_SPEC}}</em></div>
+    <div class="row"><span><b>{{ITEM_2}}</b> — {{ITEM_2_DESC}}</span><em>{{ITEM_2_SPEC}}</em></div>
+    <div class="row"><span><b>{{ITEM_3}}</b> — {{ITEM_3_DESC}}</span><em>{{ITEM_3_SPEC}}</em></div>
+    <div class="row"><span><b>{{ITEM_4}}</b> — {{ITEM_4_DESC}}</span><em>{{ITEM_4_SPEC}}</em></div>
+    <div class="row"><span><b>{{ITEM_5}}</b> — {{ITEM_5_DESC}}</span><em>{{ITEM_5_SPEC}}</em></div>
+  </div>
+
+  <p class="note">Every number on this page is produced by the organiser's own scorer, run in
+    process from the repository above.</p>
+</div>
+
+<div class="foot">
+  <span>{{EVENT_FOOTLINE}}</span>
+  <span>{{FOOTNOTE}}</span>
+</div>
+</body></html>
